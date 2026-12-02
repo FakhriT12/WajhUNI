@@ -25,6 +25,11 @@ whether a supplied token was valid.
    Logout revokes the refresh token, but an already-issued access token remains
    usable until it expires. A suspended user cannot refresh, but an access
    token already issued to that user may remain valid for up to 15 minutes.
+5. `POST /auth/login` returns the same 401 for an unknown email and a wrong
+   password, and always performs one bcrypt comparison (against a dummy hash
+   when the email is unknown) so both cases take similar time. Account-state
+   errors (pending, suspended) are returned only after the password is
+   verified, so they reveal nothing to someone who does not know it.
 
 ## Consequences
 
@@ -35,6 +40,14 @@ whether a supplied token was valid.
 - Logout does not immediately invalidate an access token already issued.
 - Suspending a user does not proactively delete their outstanding refresh
   tokens; those tokens are rejected and consumed when used.
+- Redis is a required runtime dependency. If it is unavailable or loses its
+  data, all refresh tokens are lost and every user must log in again.
+- A client that loses the response to a refresh request (network failure)
+  has already consumed its old token and must log in again.
+- There is no reuse detection: if an attacker uses a stolen refresh token
+  first, the legitimate user's next refresh fails, but the system does not
+  recognize this as a theft signal. Token families (revoking every token
+  descended from a reused one) are deferred to v1.
 
 ## Alternatives and future work
 
