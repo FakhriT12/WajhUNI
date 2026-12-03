@@ -4,7 +4,7 @@ export type UniversityType = 'public' | 'private' | 'grandes_ecoles'
 
 export interface UniversitySummary {
   id: string
-  name_ar: string
+  name_ar?: string | null
   name_fr: string
   acronym: string
   type: UniversityType
