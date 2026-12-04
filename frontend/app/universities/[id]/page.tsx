@@ -81,11 +81,8 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
                 id="university-name"
                 className="break-words text-2xl font-bold leading-tight tracking-tight text-slate-950 [overflow-wrap:anywhere] sm:text-3xl"
               >
-                  {university.name_fr?.trim() || 'University name unavailable'}
+                {university.name_fr?.trim() || 'University name unavailable'}
               </h1>
-              <span className="mt-3 inline-flex min-h-11 items-center rounded-full bg-slate-100 px-3 text-xs font-medium text-slate-700">
-                {universityTypeLabels[university.type] ?? 'University'}
-              </span>
               {university.name_ar?.trim() && (
                 <p
                   className="mt-2 break-words text-base leading-6 text-slate-500 [overflow-wrap:anywhere]"
@@ -95,6 +92,9 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
                   {university.name_ar.trim()}
                 </p>
               )}
+              <span className="mt-3 inline-flex min-h-11 items-center rounded-full bg-slate-100 px-3 text-xs font-medium text-slate-700">
+                {universityTypeLabels[university.type] ?? 'University'}
+              </span>
               <p className="mt-3 break-words text-sm text-slate-600 [overflow-wrap:anywhere]">
                 {location || 'Location not provided'}
               </p>
